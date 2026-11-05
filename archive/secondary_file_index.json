@@ -1,0 +1,70 @@
+{
+  "copied_not_moved": true,
+  "reference_only": true,
+  "warning": "Historical helpers may rely on original relative paths. Do not run them from archive/reference as the main project entry.",
+  "files": [
+    "123.py",
+    "learning/day01_part2.py",
+    "learning/day01_part2_corrected.py",
+    "learning/day02_inspect_demo.py",
+    "learning/day02_plot_actions.py",
+    "learning/day02_prepare_cloud.py",
+    "learning/day07_archive.py",
+    "learning/check_day07_archive.py",
+    "learning/day07_make_demo.py",
+    "learning/cloud_v100_setup/README.md",
+    "learning/cloud_v100_setup/cloud_check.py",
+    "learning/cloud_v100_setup/environment-v100.yml",
+    "learning/cloud_v100_setup/requirements-v100.txt",
+    "learning/cloud_v100_setup/setup_v100.py",
+    "learning/week1_accelerated/README.md",
+    "learning/week1_accelerated/day01_part2_corrected.py"
+  ],
+  "original_workspace_inventory": [
+    {
+      "name": "123.py",
+      "files": 1,
+      "bytes": 1158
+    },
+    {
+      "name": "README.md",
+      "files": 1,
+      "bytes": 3647
+    },
+    {
+      "name": "act",
+      "files": 52,
+      "bytes": 1751608
+    },
+    {
+      "name": "data",
+      "files": 1,
+      "bytes": 368740832
+    },
+    {
+      "name": "deliverables",
+      "files": 827,
+      "bytes": 32239283
+    },
+    {
+      "name": "docs",
+      "files": 144,
+      "bytes": 5779101
+    },
+    {
+      "name": "learning",
+      "files": 37,
+      "bytes": 381557
+    },
+    {
+      "name": "outputs",
+      "files": 2644,
+      "bytes": 38316164932
+    },
+    {
+      "name": "requirements-act.txt",
+      "files": 1,
+      "bytes": 457
+    }
+  ]
+}

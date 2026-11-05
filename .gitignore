@@ -1,0 +1,19 @@
+# Project assets remain in the separately verified private archive.
+__pycache__/
+*.pyc
+.env
+.env.*
+.venv/
+envs/
+outputs/
+data/
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.hdf5
+*.h5
+*.npz
+*.log
+~$*
+.DS_Store

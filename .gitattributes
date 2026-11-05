@@ -1,0 +1,13 @@
+# The release is a byte-verified snapshot. Disable automatic line-ending changes.
+* -text
+# Preserve the exact frozen source and original evidence bytes across platforms.
+act/** -text
+learning/** -text
+archive/reference/** -text
+configs/** -text
+evidence/** -text
+*.stl binary
+*.png binary
+*.mp4 binary
+*.docx binary
+*.pdf binary

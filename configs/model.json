@@ -1,0 +1,15 @@
+{
+  "lr": 1e-05,
+  "lr_backbone": 1e-05,
+  "backbone": "resnet18",
+  "camera_names": [
+    "top"
+  ],
+  "kl_weight": 10,
+  "num_queries": 100,
+  "hidden_dim": 512,
+  "dim_feedforward": 3200,
+  "enc_layers": 4,
+  "dec_layers": 7,
+  "nheads": 8
+}

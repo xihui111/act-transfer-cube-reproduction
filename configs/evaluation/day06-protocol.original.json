@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "purpose": "day6_execution_mode_comparison",
+  "task": "sim_transfer_cube_scripted",
+  "condition": "trained_best_temporal_agg",
+  "episodes": 100,
+  "max_steps": 400,
+  "policy_seed": 0,
+  "success_rule": "max_reward_after_actions_1_to_400_equals_4",
+  "method": {
+    "mode": "temporal_agg",
+    "query_frequency": 1,
+    "chunk_size": 100,
+    "action_dim": 14,
+    "decay": 0.01,
+    "weight_order": "oldest_to_newest",
+    "weight_formula": "exp(-0.01*rank); normalize over valid candidates",
+    "candidate_index": "prediction_from_s[t-s] for max(0,t-99)<=s<=t",
+    "validity": "explicit origin and horizon; zero values are valid",
+    "accumulation_dtype": "float64",
+    "output_dtype": "float32",
+    "max_buffered_chunks": 100,
+    "expected_calls_per_episode": 400
+  },
+  "checkpoint": {
+    "path": "/home/xihui/ACT-2/outputs/outputs/outputs/EXP-001/policy_best.ckpt",
+    "sha256": "37b92778dc3b607b8327c4c416b484d1ca3b800781c5d1cd151abc81d6fe8e6c"
+  },
+  "input_assets": {
+    "policy_best.ckpt": {
+      "path": "/home/xihui/ACT-2/outputs/outputs/outputs/EXP-001/policy_best.ckpt",
+      "sha256": "37b92778dc3b607b8327c4c416b484d1ca3b800781c5d1cd151abc81d6fe8e6c"
+    },
+    "config_resolved.json": {
+      "path": "/home/xihui/ACT-2/outputs/outputs/outputs/EXP-001/config_resolved.json",
+      "sha256": "55de5de497db2651119c5e8a2dca2678c90ca39736b0b2dfb5780e9e8fe5cbb0"
+    },
+    "dataset_stats.pkl": {
+      "path": "/home/xihui/ACT-2/outputs/outputs/outputs/EXP-001/dataset_stats.pkl",
+      "sha256": "5049227bc5e41888ce0e335d2e9493be4051da2630c8a2ac618f0766cc22fa4c"
+    },
+    "normalization_provenance.json": {
+      "path": "/home/xihui/ACT-2/outputs/outputs/outputs/EXP-001/normalization_provenance.json",
+      "sha256": "3dea3475eb3b57c5f3e64f787c12c9f8663e53ce63315477338e7de954e167c3"
+    }
+  },
+  "initial_states": {
+    "path": "/home/xihui/ACT-2/outputs/EVAL-STATES-D5-TEST-v1/initial_states.json",
+    "sha256": "ef2c9bdd1e1c3fb4760341fa8791b6b759d2ca3c6e3fc39c0c8378f5273de53a",
+    "count": 100
+  },
+  "reference_state_protocol_sha256": "23d977afcf8454288fde16ad00d1c1f89bb22b97774bbac59dfa6a2723d5aca1",
+  "baseline_reuse": {
+    "baseline_run": "/home/xihui/ACT-2/outputs/EVAL-D5-TRAINED-CHUNK-100-v1",
+    "baseline_manifest_sha256": "77004e84bbf91b695c1c07e42906a2d13261e3558567581b9b70653e4a704530",
+    "baseline_summary_sha256": "96c8144ad6dbf917b53d469717b036bd576eceadace9345a7d16af67df6ebcfe",
+    "baseline_csv_sha256": "6b7c7a69f2eaf52e81dca987aec09f20de6ac3b9392973100b235154a3f852dd",
+    "accepted_audit": {
+      "path": "/home/xihui/ACT-2/outputs/ANALYSIS-D5-C3-v1/audit.json",
+      "sha256": "8d0efb27cfaa2a509c6f81385bb53a225e65ba8771363339fbebd55623663f56"
+    },
+    "checkpoint_sha256": "37b92778dc3b607b8327c4c416b484d1ca3b800781c5d1cd151abc81d6fe8e6c",
+    "initial_states_sha256": "ef2c9bdd1e1c3fb4760341fa8791b6b759d2ca3c6e3fc39c0c8378f5273de53a",
+    "source_protocol_sha256": "23d977afcf8454288fde16ad00d1c1f89bb22b97774bbac59dfa6a2723d5aca1",
+    "task_success_rate": 0.97,
+    "episodes": 100,
+    "steps_per_episode": 400,
+    "model_calls_per_episode": 4,
+    "baseline_reexecuted": false
+  },
+  "old_tool_sha256": {
+    "day05_formal_common.py": "7ef69bfc4697eb45f10f8d842c29e664f27fa54288d11a4c472a12c965b37197",
+    "day05_prepare_formal.py": "3d45c8be73d943e007068f50ef7a2e6471feefd1cc94e7f31a369a2923a587d3",
+    "day05_evaluate_formal.py": "3a9ac6716b44e12e84b6c31454ae5faaf280333cff944e87db707b077d4afa1c",
+    "day05_evaluate.py": "33ee6b80bee8b2cfb9fd3d44e1ad8f972516fb81e3537e631622a0524e306a09"
+  },
+  "implementation_sha256": {
+    "day06_temporal_aggregation.py": "5c220c861e0f0906ce31b9b2f4ed11c06ea37f8c2a40883eddb132c83bf4e9a2",
+    "day06_evaluate_temporal.py": "f672b937295796d6e4d0d9a75febff83394b7c8cb47a1eb3b99ec0aec3b81289",
+    "day05_check_formal_results.py": "1c30c10a827f6d165e7f4d9e5417e818c91495beff617e835c11c41be36f657a"
+  },
+  "environment_packages": {
+    "torch": "2.2.2+cu121",
+    "torchvision": "0.17.2+cu121",
+    "numpy": "1.26.4",
+    "mujoco": "2.3.7",
+    "dm_control": "1.0.14"
+  },
+  "render_backend": "osmesa",
+  "no_test_based_coefficient_tuning": true,
+  "timing": {
+    "measured_in_this_stage": false,
+    "separate_forward_benchmark_required": true,
+    "planned_warmup_calls_min": 20,
+    "planned_measured_calls_min": 100,
+    "old_chunk_forward_times_available": false
+  }
+}

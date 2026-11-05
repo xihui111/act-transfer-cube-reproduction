@@ -1,0 +1,24 @@
+# Original tonyzhaozh/act, Python 3.10.
+# Install torch==2.2.2 and torchvision==0.17.2 separately from the cu121 index.
+numpy==1.26.4
+scipy==1.11.4
+mujoco==2.3.7
+dm-control==1.0.14
+h5py==3.10.0
+matplotlib==3.8.4
+opencv-python==4.8.1.78
+einops==0.7.0
+pyquaternion==0.9.9
+PyYAML==6.0.1
+rospkg==1.5.1
+pexpect==4.9.0
+ipython==8.18.1
+tqdm==4.66.4
+packaging==24.0
+protobuf==4.25.3
+dm-env==1.6
+dm-tree==0.1.8
+glfw==2.7.0
+PyOpenGL==3.1.7
+absl-py==2.1.0
+lxml==5.2.2

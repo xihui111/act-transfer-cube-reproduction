@@ -1,0 +1,1136 @@
+{
+  "project": {
+    "name": "基于原版ACT的双臂Transfer Cube仿真复现与执行方式评估",
+    "task": "sim_transfer_cube_scripted",
+    "upstream": "https://github.com/tonyzhaozh/act",
+    "source_commit": "742c753c0d4a5d87076c8f69e5628c79a8cc5488",
+    "source_files_frozen": 48,
+    "method_origin": "ACT model, task, scripted expert and DETR components from original upstream",
+    "user_engineering": "Environment checks, demo quality/split/statistics, training orchestration, independent evaluation adapters, trace logging, temporal aggregation tracking, paired/failure analysis, fixed-input forward benchmark, delivery and archive",
+    "not_claimed": [
+      "new ACT architecture",
+      "VLA/language-conditioned policy",
+      "reinforcement-learning training",
+      "real-robot ACT deployment",
+      "sim-to-real validation"
+    ]
+  },
+  "environment": {
+    "local": {
+      "conda_name": "act",
+      "python_executable": "/home/xihui/miniforge3/envs/act/bin/python",
+      "torch": "2.2.2+cu121",
+      "torchvision": "0.17.2+cu121",
+      "numpy": "1.26.4",
+      "mujoco": "2.3.7",
+      "dm_control": "1.0.14",
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "gpu_memory_mib": 6144,
+      "local_render_backend": "osmesa",
+      "act_source_pth_registered": true,
+      "detr_editable_path": "/home/xihui/ACT-2/act/detr"
+    },
+    "training": {
+      "python": "3.10.22",
+      "GPU": "Tesla V100-SXM2-32GB",
+      "CUDA_runtime": "12.1",
+      "packages": {
+        "torch": "2.2.2+cu121",
+        "torchvision": "0.17.2+cu121",
+        "numpy": "1.26.4",
+        "h5py": "3.10.0",
+        "mujoco": "2.3.7",
+        "dm_control": "1.0.14"
+      }
+    },
+    "host": "Windows with WSL2 Ubuntu22.04; conda env act",
+    "scope": "Saved environment snapshots, not a new environment rebuild"
+  },
+  "task_io": {
+    "camera": "top",
+    "observation_RGB_shape": [
+      480,
+      640,
+      3
+    ],
+    "observation_RGB_dtype": "uint8",
+    "policy_image_shape": [
+      1,
+      1,
+      3,
+      480,
+      640
+    ],
+    "qpos_shape": [
+      1,
+      14
+    ],
+    "prediction_shape": [
+      1,
+      100,
+      14
+    ],
+    "qpos_layout": [
+      "left_arm_joint_0..5",
+      "left_gripper_normalized_position",
+      "right_arm_joint_0..5",
+      "right_gripper_normalized_position"
+    ],
+    "action_layout": "Same14-channel order: absolute joint position targets and normalized gripper targets, not deltas or torques",
+    "arm_joint_units": "radians",
+    "gripper_units": "normalized dimensionless position; simulator unnormalizes to paired finger positions",
+    "qvel_note": "Recorded14-vector velocity, not current ACT policy input",
+    "dt_seconds": 0.02,
+    "control_steps_per_episode": 400,
+    "simulated_seconds_per_episode": 8,
+    "walltime_equal_to_simtime": false
+  },
+  "data": {
+    "formal_demo_count": 50,
+    "formal_collection_seed": 0,
+    "formal_collection_attempt_records": 50,
+    "extra_day2_teaching_demo": 1,
+    "steps_per_demo": 400,
+    "qualification_rule": "max(rewards[:400]) == 4, also preserve last reward; extra upstream transition401 recorded separately, not qualification",
+    "camera_mode": "top-only observations; unchanged physics and expert; upstream joint replay still executes 401 transitions",
+    "data_version": "3388530f5fbd13e94e330308b7c5ce93ec4a42fe2646efcf6b7427cff0e051bb",
+    "split": {
+      "seed": 0,
+      "train_ids": [
+        18,
+        23,
+        36,
+        4,
+        2,
+        3,
+        34,
+        24,
+        20,
+        26,
+        1,
+        11,
+        47,
+        22,
+        10,
+        45,
+        30,
+        27,
+        6,
+        21,
+        38,
+        19,
+        43,
+        16,
+        37,
+        35,
+        28,
+        0,
+        8,
+        46,
+        48,
+        17,
+        32,
+        25,
+        44,
+        9,
+        40,
+        42,
+        13,
+        12
+      ],
+      "validation_ids": [
+        7,
+        39,
+        49,
+        5,
+        14,
+        29,
+        41,
+        33,
+        15,
+        31
+      ],
+      "rule": "whole episodes; disjoint; no test episodes used"
+    },
+    "train_frames": 16000,
+    "validation_frames": 4000,
+    "norm_fit_episodes": [
+      18,
+      23,
+      36,
+      4,
+      2,
+      3,
+      34,
+      24,
+      20,
+      26,
+      1,
+      11,
+      47,
+      22,
+      10,
+      45,
+      30,
+      27,
+      6,
+      21,
+      38,
+      19,
+      43,
+      16,
+      37,
+      35,
+      28,
+      0,
+      8,
+      46,
+      48,
+      17,
+      32,
+      25,
+      44,
+      9,
+      40,
+      42,
+      13,
+      12
+    ],
+    "validation_excluded_from_stats": true,
+    "statistics_std_ddof": 1,
+    "statistics_std_minimum": 0.01,
+    "preprocessing": {
+      "RGB": "HWC->B,K,C,H,W then /255; ImageNet normalize exactly once inside ACTPolicy",
+      "qpos": "(qpos-qpos_mean)/qpos_std",
+      "action": "prediction*action_std+action_mean",
+      "extra_delta_addition_or_clip": false
+    },
+    "schema_example": {
+      "path": "/home/xihui/ACT-2/outputs/outputs/transfer_cube_v1/episode_0.hdf5",
+      "bytes": 368748632,
+      "attrs": {
+        "attempt_id": 0,
+        "collection_seed": 0,
+        "extra_replay_reward_401": 4.0,
+        "last_reward_400": 4.0,
+        "max_reward_400": 4.0,
+        "sim": true,
+        "source_commit": "742c753c0d4a5d87076c8f69e5628c79a8cc5488"
+      },
+      "schema": {
+        "action": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "chunks": null,
+          "compression": null
+        },
+        "initial_cube_pose": {
+          "shape": [
+            7
+          ],
+          "dtype": "float64",
+          "chunks": null,
+          "compression": null
+        },
+        "observations/images/top": {
+          "shape": [
+            400,
+            480,
+            640,
+            3
+          ],
+          "dtype": "uint8",
+          "chunks": [
+            1,
+            480,
+            640,
+            3
+          ],
+          "compression": null
+        },
+        "observations/qpos": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "chunks": null,
+          "compression": null
+        },
+        "observations/qvel": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "chunks": null,
+          "compression": null
+        },
+        "rewards": {
+          "shape": [
+            400
+          ],
+          "dtype": "float32",
+          "chunks": null,
+          "compression": null
+        }
+      }
+    },
+    "statistics_metadata": {
+      "qpos_mean": {
+        "shape": [
+          14
+        ],
+        "dtype": "float32",
+        "finite": true,
+        "min": -0.5179848670959473,
+        "max": 1.1218361854553223
+      },
+      "qpos_std": {
+        "shape": [
+          14
+        ],
+        "dtype": "float32",
+        "finite": true,
+        "min": 0.009999999776482582,
+        "max": 0.5998053550720215
+      },
+      "action_mean": {
+        "shape": [
+          14
+        ],
+        "dtype": "float32",
+        "finite": true,
+        "min": -0.5297580361366272,
+        "max": 1.1214430332183838
+      },
+      "action_std": {
+        "shape": [
+          14
+        ],
+        "dtype": "float32",
+        "finite": true,
+        "min": 0.009999999776482582,
+        "max": 0.5996173024177551
+      },
+      "example_qpos": {
+        "shape": [
+          400,
+          14
+        ],
+        "dtype": "float32",
+        "finite": true,
+        "min": -1.5829112529754639,
+        "max": 1.583146095275879
+      }
+    },
+    "stats_sha256": "5049227bc5e41888ce0e335d2e9493be4051da2630c8a2ac618f0766cc22fa4c",
+    "statistics_values": {
+      "qpos_mean": [
+        -0.005376272369176149,
+        -0.4888644516468048,
+        1.0137399435043335,
+        -0.0061426605097949505,
+        -0.5179848670959473,
+        1.1218361854553223,
+        0.689473569393158,
+        -0.010825615376234055,
+        -0.3259657323360443,
+        0.4830423593521118,
+        0.011140636168420315,
+        0.7699522972106934,
+        -0.021324390545487404,
+        0.7080278992652893
+      ],
+      "qpos_std": [
+        0.009999999776482582,
+        0.5280131101608276,
+        0.1980450302362442,
+        0.01640314981341362,
+        0.3591706156730652,
+        0.5998053550720215,
+        0.2553803324699402,
+        0.10191253572702408,
+        0.5045786499977112,
+        0.4497089684009552,
+        0.13250243663787842,
+        0.3061637580394745,
+        0.21092885732650757,
+        0.24756984412670135
+      ],
+      "action_mean": [
+        -0.005418302025645971,
+        -0.4803244471549988,
+        1.0102465152740479,
+        -0.004219751339405775,
+        -0.5297580361366272,
+        1.1214430332183838,
+        0.5874999761581421,
+        -0.010822612792253494,
+        -0.3200847804546356,
+        0.47509434819221497,
+        0.013454623520374298,
+        0.7726405262947083,
+        -0.021304067224264145,
+        0.5962499976158142
+      ],
+      "action_std": [
+        0.009999999776482582,
+        0.5198561549186707,
+        0.19778187572956085,
+        0.016286499798297882,
+        0.36046281456947327,
+        0.5996173024177551,
+        0.4241213798522949,
+        0.10326913744211197,
+        0.49584832787513733,
+        0.44748273491859436,
+        0.13423770666122437,
+        0.2961152195930481,
+        0.2109106034040451,
+        0.3861243724822998
+      ]
+    }
+  },
+  "training": {
+    "resolved": {
+      "kind": "baseline",
+      "profile": "baseline",
+      "seed": 0,
+      "batch": 8,
+      "steps": 10000,
+      "max_minutes": 90.0,
+      "validation_every": 100,
+      "model_config": {
+        "lr": 1e-05,
+        "lr_backbone": 1e-05,
+        "backbone": "resnet18",
+        "camera_names": [
+          "top"
+        ],
+        "kl_weight": 10,
+        "num_queries": 100,
+        "hidden_dim": 512,
+        "dim_feedforward": 3200,
+        "enc_layers": 4,
+        "dec_layers": 7,
+        "nheads": 8
+      },
+      "split": {
+        "seed": 0,
+        "train_ids": [
+          18,
+          23,
+          36,
+          4,
+          2,
+          3,
+          34,
+          24,
+          20,
+          26,
+          1,
+          11,
+          47,
+          22,
+          10,
+          45,
+          30,
+          27,
+          6,
+          21,
+          38,
+          19,
+          43,
+          16,
+          37,
+          35,
+          28,
+          0,
+          8,
+          46,
+          48,
+          17,
+          32,
+          25,
+          44,
+          9,
+          40,
+          42,
+          13,
+          12
+        ],
+        "validation_ids": [
+          7,
+          39,
+          49,
+          5,
+          14,
+          29,
+          41,
+          33,
+          15,
+          31
+        ],
+        "rule": "whole episodes; disjoint; no test episodes used"
+      },
+      "data_version": "3388530f5fbd13e94e330308b7c5ce93ec4a42fe2646efcf6b7427cff0e051bb",
+      "precision": "fp32",
+      "validation_sampling": "one reproducible start per validation episode, fixed seed 10000",
+      "exact_resume_supported": false
+    },
+    "actual_updates": 10000,
+    "best_step": 9900,
+    "best_validation_loss": 0.08254009187221527,
+    "validation_CSV_points": 101,
+    "last_validation_loss": 0.08632562905550004,
+    "optimizer_from_frozen_source": "AdamW",
+    "weight_decay_from_frozen_source": 0.0001,
+    "dropout_from_frozen_source": 0.1,
+    "latent_dim_from_frozen_source": 32,
+    "position_embedding_from_frozen_source": "sine",
+    "activation_from_frozen_source": "relu",
+    "pre_norm_from_frozen_source": false,
+    "gradient_clipping_used": false,
+    "learning_rate_scheduler_used": false,
+    "dataloader": {
+      "num_workers": 0,
+      "pin_memory": true,
+      "train_shuffle": true,
+      "seeded_train_generator": 0
+    },
+    "validation_sampling": "one reproducible start per validation episode; NumPy seed10000; validation at0 and each100 updates; select best only by validation loss",
+    "precision": "FP32",
+    "exact_resume_supported": false,
+    "loss_implementation": "ACTPolicy: L1 elementwise -> multiply nonpadding mask -> mean over full tensor; not divide by count of valid elements; loss=L1+10*KL",
+    "inference_latent": "zero32-vector",
+    "decoder_note": "Configured dec_layers=7. Transformer returns stack of intermediate decoder activations; DETRVAE takes [0], so action head uses first stacked layer output. Original implementation preserved, not silently corrected.",
+    "history_only_performance_fields": {
+      "elapsed_seconds": 1752.6825257160003,
+      "mean_training_step_seconds": 0.13564427548620087,
+      "peak_allocated_tensor_memory_MiB": 3025.9814453125
+    },
+    "performance_scope_note": "Existing log fields only, not total learning hours/cloud bill/new timing"
+  },
+  "evaluation": {
+    "episodes_per_condition": 100,
+    "formal_trajectories_total": 300,
+    "debug_trajectories": 3,
+    "traceable_policy_trajectories_total": 303,
+    "training_seed_count": 1,
+    "training_seed": 0,
+    "policy_seed": 0,
+    "initial_state_seed": 60000,
+    "initial_state_generator": "numpy.default_rng/PCG64",
+    "initial_state_exclusions": "50 formal demonstrations +3debug initial poses",
+    "initial_state_randomization": "x~Uniform(0,.2), y~Uniform(.4,.6); z=.05 and wxyz quaternion[1,0,0,0] fixed; do not claim6DoF pose generalization",
+    "initial_states_sha256": "ef2c9bdd1e1c3fb4760341fa8791b6b759d2ca3c6e3fc39c0c8378f5273de53a",
+    "checkpoint_sha256": "37b92778dc3b607b8327c4c416b484d1ca3b800781c5d1cd151abc81d6fe8e6c",
+    "mode_comparison_same_checkpoint_and_states": true,
+    "success_rule": "max reward after actions1..400 ==4; separately retain final_reward",
+    "reward_definition": {
+      "0": "no stage condition",
+      "1": "right specified finger contacts red_box",
+      "2": "right specified finger contacts and box does not contact table",
+      "3": "left specified finger contacts red_box",
+      "4": "left specified finger contacts and no table contact"
+    },
+    "reward_note": "instantaneous contact stages; can decrease/jump, not monotonic cumulative progress",
+    "untrained_reference": "seed0 rebuilt model with ImageNet backbone and common train-only stats,0task updates; not exact historical initial checkpoint",
+    "chunk": {
+      "query_frequency": 100,
+      "chunk_size": 100,
+      "calls_per_episode": 4
+    },
+    "temporal": {
+      "query_frequency": 1,
+      "chunk_size": 100,
+      "calls_per_episode": 400,
+      "decay": 0.01,
+      "ordering": "oldest to newest rank",
+      "weight": "exp(-.01*rank), normalize over valid candidates",
+      "candidate": "prediction_from_s[t-s], max(0,t-99)<=s<=t",
+      "float64_accumulation": true,
+      "float32_output": true,
+      "max_buffered_chunks": 100,
+      "zero_predictions_valid": true
+    },
+    "NPZ_schema_examples": {
+      "outputs/EVAL-D5-TRAINED-CHUNK-100-v1/episode_000.npz": {
+        "qpos": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float64",
+          "fortran_order": false
+        },
+        "normalized_qpos": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "normalized_action": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "action": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "reward": {
+          "shape": [
+            400
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "predicted_chunks": {
+          "shape": [
+            4,
+            100,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "initial_box_pose": {
+          "shape": [
+            7
+          ],
+          "dtype": "float64",
+          "fortran_order": false
+        }
+      },
+      "outputs/EVAL-D6-TRAINED-TEMPORAL-100-v1/episode_000.npz": {
+        "qpos": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float64",
+          "fortran_order": false
+        },
+        "normalized_qpos": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "normalized_action": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "action": {
+          "shape": [
+            400,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "reward": {
+          "shape": [
+            400
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "predicted_chunks": {
+          "shape": [
+            400,
+            100,
+            14
+          ],
+          "dtype": "float32",
+          "fortran_order": false
+        },
+        "initial_box_pose": {
+          "shape": [
+            7
+          ],
+          "dtype": "float64",
+          "fortran_order": false
+        },
+        "aggregation_counts": {
+          "shape": [
+            400
+          ],
+          "dtype": "int32",
+          "fortran_order": false
+        },
+        "aggregation_origin_steps": {
+          "shape": [
+            400,
+            100
+          ],
+          "dtype": "int32",
+          "fortran_order": false
+        },
+        "aggregation_offsets": {
+          "shape": [
+            400,
+            100
+          ],
+          "dtype": "int32",
+          "fortran_order": false
+        },
+        "aggregation_weights": {
+          "shape": [
+            400,
+            100
+          ],
+          "dtype": "float64",
+          "fortran_order": false
+        }
+      }
+    },
+    "initial_state_actual_observed_bounds": {
+      "x": [
+        0.0014079318775616968,
+        0.19493369089224158
+      ],
+      "y": [
+        0.4012095224164012,
+        0.5962474359177942
+      ],
+      "z_values": [
+        0.05
+      ],
+      "quaternions": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "initial_state_sampling_bounds": {
+      "x_uniform": [
+        0.0,
+        0.2
+      ],
+      "y_uniform": [
+        0.4,
+        0.6
+      ],
+      "z_fixed": 0.05,
+      "quaternion_wxyz_fixed": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "act/utils.py::sample_box_pose and frozen day05_prepare_formal.py state generation"
+    }
+  },
+  "results": {
+    "D5_conditions": {
+      "untrained_reinitialized_seed0": {
+        "episodes": 100,
+        "successes": 0,
+        "success_rate": 0.0,
+        "wilson_95_interval": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "final_reward4_episodes": 0,
+        "mean_return_all_episodes": 0.0,
+        "first_success_step_median_successes_only": null,
+        "first_success_step_min_successes_only": null,
+        "first_success_step_max_successes_only": null,
+        "successes_with_reward_dips_after_first_success": 0,
+        "median_reward4_steps_successes_only": null,
+        "median_final_reward4_segment_length_successes_only": null,
+        "max_reward_histogram": {
+          "0": 100,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "trained_best": {
+        "episodes": 100,
+        "successes": 97,
+        "success_rate": 0.97,
+        "wilson_95_interval": [
+          0.9154806357094724,
+          0.9897454759759611
+        ],
+        "final_reward4_episodes": 97,
+        "mean_return_all_episodes": 632.52,
+        "first_success_step_median_successes_only": 222.0,
+        "first_success_step_min_successes_only": 212,
+        "first_success_step_max_successes_only": 293,
+        "successes_with_reward_dips_after_first_success": 96,
+        "median_reward4_steps_successes_only": 125.0,
+        "median_final_reward4_segment_length_successes_only": 44.0,
+        "max_reward_histogram": {
+          "0": 0,
+          "1": 0,
+          "2": 3,
+          "3": 0,
+          "4": 97
+        }
+      }
+    },
+    "D6_per_mode": {
+      "chunk": {
+        "successes": 97,
+        "episodes": 100,
+        "task_success_rate": 0.97,
+        "wilson_95_interval": [
+          0.9154806357094724,
+          0.9897454759759611
+        ],
+        "final_reward4_episodes": 97,
+        "successful_episodes_with_reward_dips": 96,
+        "mean_return": 632.52,
+        "model_calls_total": 400
+      },
+      "temporal": {
+        "successes": 100,
+        "episodes": 100,
+        "task_success_rate": 1.0,
+        "wilson_95_interval": [
+          0.9630065017930143,
+          1.0
+        ],
+        "final_reward4_episodes": 100,
+        "successful_episodes_with_reward_dips": 100,
+        "mean_return": 682.92,
+        "model_calls_total": 40000
+      }
+    },
+    "paired": {
+      "paired_n": 100,
+      "counts": {
+        "both_success": 97,
+        "chunk_only_success": 0,
+        "temporal_only_success": 3,
+        "both_failed": 0
+      },
+      "difference_percentage_points": 3.0,
+      "mcnemar_exact_two_sided_p": 0.25
+    },
+    "focus_states": {
+      "021": {
+        "chunk": {
+          "success": false,
+          "max_reward": 2.0,
+          "final_reward": 0.0,
+          "return": 18.0,
+          "first_success_step_1_based": null,
+          "reward4_steps": 0,
+          "reward_dips_after_first_success": null,
+          "final_reward4_segment_start_step": null,
+          "stage_counts": {
+            "0": 383,
+            "1": 16,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "first_step_at_least_stage": {
+            "1": 156,
+            "2": 173,
+            "3": null,
+            "4": null
+          }
+        },
+        "temporal": {
+          "success": true,
+          "max_reward": 4.0,
+          "final_reward": 4.0,
+          "return": 591.0,
+          "first_success_step_1_based": 288,
+          "reward4_steps": 103,
+          "reward_dips_after_first_success": 10,
+          "final_reward4_segment_start_step": 364,
+          "stage_counts": {
+            "0": 202,
+            "1": 11,
+            "2": 84,
+            "3": 0,
+            "4": 103
+          },
+          "first_step_at_least_stage": {
+            "1": 164,
+            "2": 179,
+            "3": 288,
+            "4": 288
+          }
+        }
+      },
+      "040": {
+        "chunk": {
+          "success": false,
+          "max_reward": 2.0,
+          "final_reward": 0.0,
+          "return": 17.0,
+          "first_success_step_1_based": null,
+          "reward4_steps": 0,
+          "reward_dips_after_first_success": null,
+          "final_reward4_segment_start_step": null,
+          "stage_counts": {
+            "0": 385,
+            "1": 13,
+            "2": 2,
+            "3": 0,
+            "4": 0
+          },
+          "first_step_at_least_stage": {
+            "1": 158,
+            "2": 172,
+            "3": null,
+            "4": null
+          }
+        },
+        "temporal": {
+          "success": true,
+          "max_reward": 4.0,
+          "final_reward": 4.0,
+          "return": 711.0,
+          "first_success_step_1_based": 218,
+          "reward4_steps": 139,
+          "reward_dips_after_first_success": 44,
+          "final_reward4_segment_start_step": 277,
+          "stage_counts": {
+            "0": 180,
+            "1": 7,
+            "2": 74,
+            "3": 0,
+            "4": 139
+          },
+          "first_step_at_least_stage": {
+            "1": 156,
+            "2": 162,
+            "3": 218,
+            "4": 218
+          }
+        }
+      },
+      "061": {
+        "chunk": {
+          "success": false,
+          "max_reward": 2.0,
+          "final_reward": 0.0,
+          "return": 14.0,
+          "first_success_step_1_based": null,
+          "reward4_steps": 0,
+          "reward_dips_after_first_success": null,
+          "final_reward4_segment_start_step": null,
+          "stage_counts": {
+            "0": 387,
+            "1": 12,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "first_step_at_least_stage": {
+            "1": 153,
+            "2": 174,
+            "3": null,
+            "4": null
+          }
+        },
+        "temporal": {
+          "success": true,
+          "max_reward": 4.0,
+          "final_reward": 4.0,
+          "return": 595.0,
+          "first_success_step_1_based": 292,
+          "reward4_steps": 103,
+          "reward_dips_after_first_success": 6,
+          "final_reward4_segment_start_step": 364,
+          "stage_counts": {
+            "0": 199,
+            "1": 13,
+            "2": 85,
+            "3": 0,
+            "4": 103
+          },
+          "first_step_at_least_stage": {
+            "1": 162,
+            "2": 175,
+            "3": 292,
+            "4": 292
+          }
+        }
+      }
+    },
+    "conditional_first4_comparison": {
+      "n": 97,
+      "temporal_minus_chunk_median_steps": -2.0,
+      "temporal_earlier": 65,
+      "same_step": 8,
+      "temporal_later": 24,
+      "scope": "Conditional on success under both modes; not all100 states"
+    },
+    "interpretation": {
+      "descriptive_improvement_supported": true,
+      "significant_at_alpha_0_05": false,
+      "causal_contribution_of_aggregation_isolated": false,
+      "physical_failure_root_cause_established": false,
+      "single_training_seed": true,
+      "timing_measured": false
+    }
+  },
+  "benchmark": {
+    "status": "completed",
+    "GPU": "RTX3060 Laptop6GB",
+    "precision": "FP32",
+    "batch": 1,
+    "TF32": false,
+    "inference_mode": true,
+    "latent": "z=0",
+    "input": "fixed lossy decoded first MP4 frame and corresponding qpos from accepted chunk episode000",
+    "warmup": 20,
+    "measured_samples": 100,
+    "total_forward_calls": 120,
+    "latency_ms": {
+      "median_ms": 20.959272,
+      "p95_ms": 26.25771815,
+      "mean_ms": 21.564815700000004,
+      "min_ms": 16.64343,
+      "max_ms": 29.581193
+    },
+    "over20ms_samples": 72,
+    "includes": [
+      "ACTPolicy call",
+      "internal ImageNet normalization",
+      "Python dispatch",
+      "CUDA completion synchronization"
+    ],
+    "excludes": [
+      "model load",
+      "video decode",
+      "external RGB/qpos preprocessing",
+      "input H2D",
+      "output D2H",
+      "NumPy aggregation",
+      "action denormalization",
+      "simulator",
+      "rendering",
+      "file writes"
+    ],
+    "forward_only_estimates_ms": {
+      "chunk4_queries": 83.837088,
+      "temporal400_queries": 8383.7088
+    },
+    "measured_episode_walltime": false,
+    "scope_note": "Neither end-to-end50Hz proof nor measured100x episode walltime; p95 is not95% confidence interval"
+  },
+  "recovery": {
+    "status": "DAY6_B_SAVED_RESULTS_ACCEPTED_WITH_FINALIZATION_ERROR",
+    "original_process_status": "failed_or_interrupted",
+    "original_error": "AttributeError: 'str' object has no attribute 'open'",
+    "raw_summary_rewritten": false,
+    "raw_manifest_rewritten": false,
+    "basis": "100 saved trajectories,40000 steps/queries,40000 aggregation reconstructions,100 videos/40000frames and100 PNGs independently audited; preserve original process failure",
+    "source_of_error": "Frozen day06_evaluate_temporal.py passes str to Path-only read_json after all100episodes saved",
+    "cleanup_warnings": "dm_control threadpool shutdown and Tee.close atexit warnings retained as followup"
+  },
+  "delivery": {
+    "lightweight_A_payload_files": 809,
+    "lightweight_A_large_assets_bundled": false,
+    "archive": {
+      "status": "DAY7_ARCHIVE_READBACK_PASSED",
+      "archive_dir": "/mnt/d/ACT-archives/ACT-transfer-cube-full-v1",
+      "plan_sha256": "cd6a116aa0772ed3820bb7257bca5d2803aa7669e3e8d8581eaf8ae606400006",
+      "files_fully_sha256_verified": 2401,
+      "bytes_verified": 20969257951,
+      "primary_demonstration_files_verified": 50,
+      "checkpoint_files_verified": 3,
+      "optimizer_state_files_verified": 1,
+      "external_index_file_count": 1442,
+      "all_large_file_contents_verified": true,
+      "source_files_required_for_readback": false,
+      "archive_manifest_sha256": "5becf9e60bb9bcbea0f04f24101fbfe4dd69af8a94b67d883e9e2c6ea57f638f",
+      "copy_complete_sha256": "00c6584e50e01186f28711148e21a691935d6b6dfe77ce6d43fddb797490b061",
+      "verification_tool_sha256": "8d2465fcab1f481106a1a629300bc40c3f8045afa7ca76ef0735fe8a88aacf52",
+      "restored_environment_or_model_runtime_verified": false,
+      "compression_used": false,
+      "new_training_started": false,
+      "new_rollouts_executed": 0,
+      "new_timing_measured": false
+    },
+    "demo": {
+      "status": "DAY7_C_DEMO_ACCEPTED",
+      "files_total": 5,
+      "payload_files": 4,
+      "video_bytes": 1608999,
+      "frames": 2625,
+      "duration_seconds": 105.0,
+      "fps": 25,
+      "size": [
+        1280,
+        720
+      ],
+      "codec": "H.264/libx264 CPU",
+      "audio_present": false
+    },
+    "archive_revision": 27,
+    "new_machine_clean_runtime_restore_verified": false
+  },
+  "important_paths": {
+    "original_source": "act/",
+    "main_demos": "outputs/outputs/transfer_cube_v1/",
+    "collection_and_split": "outputs/outputs/outputs/DATA-002/",
+    "training": "outputs/outputs/outputs/EXP-001/",
+    "formal_states": "outputs/EVAL-STATES-D5-TEST-v1/",
+    "untrained_assets": "outputs/BASELINE-D5-UNTRAINED-SEED0-v1/",
+    "untrained_run": "outputs/EVAL-D5-UNTRAINED-CHUNK-100-v1/",
+    "chunk_run": "outputs/EVAL-D5-TRAINED-CHUNK-100-v1/",
+    "temporal_run": "outputs/EVAL-D6-TRAINED-TEMPORAL-100-v1/",
+    "paired_analysis": "outputs/ANALYSIS-D6-C-v1/",
+    "temporal_recovery_audit": "outputs/ANALYSIS-D6-FINALIZATION-RECOVERY-v1/",
+    "benchmark": "outputs/BENCH-D6-FORWARD-v1/",
+    "demo": "outputs/DEMO-D7-C-v1/",
+    "lightweight_delivery": "deliverables/ACT-transfer-cube-v1/",
+    "full_archive": "D:/ACT-archives/ACT-transfer-cube-full-v1/"
+  },
+  "counter_audit": {
+    "old_state_claim": 403,
+    "verified_formal": 300,
+    "verified_debug": 3,
+    "verified_sum": 303,
+    "first_bad_revision": 23,
+    "evidence_before": "outputs/act-day06-part-b/docs/project-state.json:386 =>203=3debug+200formal",
+    "evidence_error": "outputs/act-day06-recovery/sync_recovery_docs.py:194 hardcodes403 when setting formal300; source scope still3debug+300formal",
+    "extra100_supported": false,
+    "conclusion": "Historical documentation counter error, not evidence of another100policy rollouts. Report300formal+3debug; do not infer from demo expert/replay counts. No original state edited by this audit."
+  },
+  "limits": [
+    "single task and one training seed",
+    "100/100 only on fixed100states, not guaranteed unseen generalization",
+    "test randomizes x/y only, not general6DoF pose",
+    "query frequency and aggregation changed together, causal aggregation contribution not isolated",
+    "all100temporal successes have reward dips after first4",
+    "old200-step EXP-000 and DAY03-PIPELINE originals missing; cross-version demo equivalence unresolved",
+    "exact training resume and clean-machine runtime restoration unverified",
+    "fees and actual study-hours unreconciled; zero ledger is not zero actual cost"
+  ]
+}
