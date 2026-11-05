@@ -1,0 +1,29 @@
+{
+  "status": "PLOTTED_FROM_EXISTING_ACCEPTED_RECORDS",
+  "inputs": {
+    "evidence/training/loss.csv": "579628a114bb37db4f9a9219783f89ed8098a2edf563c30607a32fc09a0a66f9",
+    "evidence/training/validation.csv": "c0862d1003ec5b5093fa225cad3f56334208b2ed47d4197ee40252489b8275d6",
+    "evidence/benchmark_samples.csv": "8353763d39fc1290fc3e4a5b162adf99602a5ddf7e7ad2d806d1801751f9c302",
+    "evidence/summary.json": "386627a834f05ade26affd0940c59ccb6e836ebe3199e48ce528970458aae9a8"
+  },
+  "figures": {
+    "assets/training-curve.png": {
+      "purpose": "Show recorded training and validation convergence; both panels use logarithmic y axes.",
+      "training_points": 10000,
+      "training_mean_block": 100,
+      "validation_points": 101,
+      "best_update": 9900,
+      "best_validation_loss": 0.08254009187221527
+    },
+    "assets/forward-latency.png": {
+      "purpose": "Show existing forward-only latency distribution, not end-to-end control time.",
+      "measured_samples": 100,
+      "median_ms": 20.959272,
+      "p95_ms": 26.25771815,
+      "p95_method": "linear interpolation at (n-1)*0.95"
+    }
+  },
+  "new_training_started": false,
+  "new_rollouts_executed": 0,
+  "new_timing_measured": false
+}
