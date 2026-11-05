@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release": "ACT-transfer-cube-reproduction-handoff-v1",
+  "release": "ACT-transfer-cube-reproduction-handoff-v2",
   "created_on": "2026-11-05",
   "source_commit": "742c753c0d4a5d87076c8f69e5628c79a8cc5488",
   "visibility": "private",
@@ -212,6 +212,11 @@
       "sha256": "45e371d165675185fce81142332da1408abc982585e24f7b084f6068fb51e529"
     },
     {
+      "path": "act/DIRECTORY_GUIDE.md",
+      "bytes": 1528,
+      "sha256": "9248f57d49fbee92525032d43bc40428794fc3605f3eb8ce1fef7176d0f6b559"
+    },
+    {
       "path": "act/ee_sim_env.py",
       "bytes": 12632,
       "sha256": "4c93d949c0829ffbbd1ea613e8278c095e8265ebf0dd33ca129958edd93e76c4"
@@ -263,8 +268,8 @@
     },
     {
       "path": "archive/README.md",
-      "bytes": 1187,
-      "sha256": "fd9bd4e033f5f9f15d45dde4ace169c74d1c2afe4c8ab7f7bbdcb15fec402f47"
+      "bytes": 1858,
+      "sha256": "4a7bc023a3d03a9e4102a18a1806105c475e2378d3d6fe87a7f989f76a84b3e5"
     },
     {
       "path": "archive/RECORDED_COMMANDS.md",
@@ -362,9 +367,24 @@
       "sha256": "fd5850eab436d9749d19cc8412887e155198ae2c5bb4bac4ea0a11283fb70077"
     },
     {
+      "path": "artifacts/README.md",
+      "bytes": 1280,
+      "sha256": "db62d6bc0df3725d33595a751e99edc1953a02aaced035bb575d7d2e7ea6472e"
+    },
+    {
       "path": "assets/demo.mp4",
       "bytes": 1608999,
       "sha256": "86c41dfd3b9c577fe3d2e3374749abd0b7ca875c9b7e5570286301ea115fd417"
+    },
+    {
+      "path": "assets/forward-latency.png",
+      "bytes": 76008,
+      "sha256": "9f95c3ef0ff60e92485c0cdf1b13441d120e4bf98d95a071cf1ce75fa3dc1ad0"
+    },
+    {
+      "path": "assets/README.md",
+      "bytes": 1857,
+      "sha256": "1a69ea5f53e38b30817c0ad426871bb451a639b7bd0643df35a66c6391857326"
     },
     {
       "path": "assets/recovered-state-rewards.png",
@@ -390,6 +410,11 @@
       "path": "assets/success-rates.png",
       "bytes": 54385,
       "sha256": "abbb0d4af0928b7bd6cea946d1692cc48736fb093c38c51754cb69d2829e2733"
+    },
+    {
+      "path": "assets/training-curve.png",
+      "bytes": 140826,
+      "sha256": "7a9c65940f81f7758beb3e6e12256202119c3d5fab31077da64489a45f90ad6b"
     },
     {
       "path": "configs/data/normalization.json",
@@ -425,6 +450,11 @@
       "path": "configs/model.json",
       "bytes": 245,
       "sha256": "486200fb82e2346bf086b137f4033b5939882a08cf1cc31f3d929f1aba87e4de"
+    },
+    {
+      "path": "configs/README.md",
+      "bytes": 1784,
+      "sha256": "327cd103899fbe34aec63d10adb105338a9530e2ba1ba383f0c9ffe489bdea23"
     },
     {
       "path": "configs/training/config_resolved.original.json",
@@ -467,6 +497,11 @@
       "sha256": "46d0cf9b5839b151ce35531fcdfcab32e0b415bbbacee169fcb2dc2f30534f6b"
     },
     {
+      "path": "docs/README.md",
+      "bytes": 1559,
+      "sha256": "7e6a22b758812a0c9356139b281524cb96514c8d11d84eecfc72552184538e2b"
+    },
+    {
       "path": "docs/REPRODUCE.md",
       "bytes": 4496,
       "sha256": "2035518b6a338811ee6d0d3589796c5f30d80cf9a092ad8d7ac64daad1d1cf76"
@@ -475,6 +510,11 @@
       "path": "docs/RESULTS.md",
       "bytes": 3720,
       "sha256": "11fae4bfbbb0fbc47a4ddd1cc4aec87172c195e2db047866e884fba7d5b4ea0a"
+    },
+    {
+      "path": "docs/SHARING_GUIDE.md",
+      "bytes": 11382,
+      "sha256": "96e7f46bc914866f979a06fa28e71e1314a55bc96ff26a80c55419830b162461"
     },
     {
       "path": "evidence/benchmark_samples.csv",
@@ -490,6 +530,16 @@
       "path": "evidence/provenance.json",
       "bytes": 22881,
       "sha256": "e2e793b2980a119910d7aa666c7a1a701cafa05a3680008133b10b19a252b511"
+    },
+    {
+      "path": "evidence/readme-figures-provenance.json",
+      "bytes": 1214,
+      "sha256": "7c7ad45368f992eca7e8ce6c9237755f00a775d2b5c2c66cc52f0ff857fd9b97"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 1723,
+      "sha256": "c2df1c88b63d6883be2ba0ffdd5f33d0f371676655eed7e02f012474346681e0"
     },
     {
       "path": "evidence/summary.json",
@@ -592,6 +642,11 @@
       "sha256": "5c220c861e0f0906ce31b9b2f4ed11c06ea37f8c2a40883eddb132c83bf4e9a2"
     },
     {
+      "path": "learning/README.md",
+      "bytes": 2313,
+      "sha256": "929c63af125985638bf34a35998d13a8309f608cc5e9bbd0aaa24dea2f6e6605"
+    },
+    {
       "path": "learning/week1_accelerated/act_week1.py",
       "bytes": 20483,
       "sha256": "6cc81d3187cdd4e27649a8121666feab489eef3ba21e1c4fc9eeb9a08c919763"
@@ -603,8 +658,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4266,
-      "sha256": "4f007441ed2b398f8a70d41c2590c91e406565d86da6ad7072e51a931ac64943"
+      "bytes": 12116,
+      "sha256": "940cdcd425b77116f29d6572a9687dddc6c60c7f04fc6a9b54f87721e943fac4"
     },
     {
       "path": "requirements-act.txt",
@@ -613,13 +668,26 @@
     },
     {
       "path": "scripts/check_release.py",
-      "bytes": 4616,
-      "sha256": "86707717f2d8fc3dc21e0e3b6dfefe62b2d68a094aaa92544d1b8fb086db687d"
+      "bytes": 4748,
+      "sha256": "ca0d69e1ff18889a97c8c06198bfce576fb2bb4f367e67a1d04b1172cdf425bb"
+    },
+    {
+      "path": "scripts/plot_readme_figures.py",
+      "bytes": 5283,
+      "sha256": "06a3851cb7bf7703b6ee3026475a5f810cf978fff2e7d93cd64a6ee886e4b90e"
+    },
+    {
+      "path": "scripts/README.md",
+      "bytes": 1346,
+      "sha256": "a05a8632b24ee941f33bbd65142081357cdfb0a0cd6d9208652f03711618b8ae"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "bytes": 1098,
       "sha256": "a19480990b143139165b155fa5b3f98bbd3a07d80680240fc0b9342e6e57824a"
     }
-  ]
+  ],
+  "updated_on": "2026-11-05",
+  "documentation_revision": 2,
+  "change_scope": "Directory guides, specific per-directory commit messages, expanded README, existing-data plots and manual sharing tutorial"
 }
