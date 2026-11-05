@@ -8,8 +8,39 @@ import statistics
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
+from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]
+def workflow():
+    candidates=[Path('/mnt/c/Windows/Fonts/msyh.ttc'),Path('C:/Windows/Fonts/msyh.ttc')]
+    font_path=next((p for p in candidates if p.is_file()),None)
+    if font_path is None:
+        # Skip only the Chinese schematic if the optional font is unavailable.
+        return False
+    font=FontProperties(fname=str(font_path))
+    fig,ax=plt.subplots(figsize=(12,6.7));fig.subplots_adjust(left=.015,right=.985,bottom=.015,top=.98)
+    ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
+    ax.text(.04,.94,'ACT 双臂方块转移项目流程',fontproperties=font,fontsize=20,fontweight='bold',color='#17354C')
+    positions=[(.18,.78),(.5,.78),(.82,.78),(.82,.51),(.5,.51),(.18,.51),(.18,.23),(.5,.23),(.82,.23)]
+    labels=[('01 场景与专家','MuJoCo 双臂操作\n脚本专家生成示范'),('02 合格数据','50 条正式轨迹\n每条 400 步'),
+        ('03 划分与归一化','40 训练 / 10 验证\n仅训练集拟合统计'),('04 云端训练','V100 · FP32 · batch8\n10000 次参数更新'),
+        ('05 选择模型','按验证 loss 选择 best\n第 9900 步'),('06 固定协议','同一模型与统计\n100 个测试初态'),
+        ('07 闭环结果','未训练 0 / chunk 97\n重预测加集成 100'),('08 配对与失败分析','恢复原 3 个失败状态\nMcNemar p=0.25'),
+        ('09 推理与交付','独立前向微基准\n图表 · 视频 · 交接与归档')]
+    for index,((x,y),(title,body)) in enumerate(zip(positions,labels)):
+        fill='#EEF4F8' if index<6 else '#EEF5F1'
+        ax.add_patch(FancyBboxPatch((x-.137,y-.092),.274,.184,boxstyle='round,pad=0.008,rounding_size=0.015',facecolor=fill,edgecolor='#B9CBD6',lw=1.1))
+        ax.text(x,y+.044,title,fontproperties=font,fontsize=12.5,fontweight='bold',ha='center',va='center',color='#17354C')
+        ax.text(x,y-.026,body,fontproperties=font,fontsize=11,ha='center',va='center',linespacing=1.55,color='#304B60')
+    for (x1,y1),(x2,y2) in zip(positions,positions[1:]):
+        if y1==y2:
+            sign=1 if x2>x1 else -1;start=(x1+sign*.147,y1);end=(x2-sign*.147,y2)
+        else:start=(x1,y1-.102);end=(x2,y2+.102)
+        ax.annotate('',xy=end,xytext=start,arrowprops={'arrowstyle':'->','color':'#52788E','lw':1.8})
+    ax.text(.5,.062,'单任务与单训练 seed  ·  结果分母均为 100  ·  图示为已完成流程',fontproperties=font,fontsize=10.5,ha='center',color='#526675')
+    fig.savefig(ROOT/'assets/project-workflow.png',dpi=160);plt.close(fig)
+    return True
 def rows(rel):
     with (ROOT/rel).open(newline='',encoding='utf-8') as stream:
         return list(csv.DictReader(stream))
@@ -65,6 +96,7 @@ def main():
     ax.grid(axis='y',alpha=.2);ax.legend(fontsize=9)
     fig.text(.5,-.025,'Existing forward-only samples; excludes transfers, CPU aggregation, simulation and rendering.',ha='center',fontsize=9)
     fig.savefig(ROOT/'assets/forward-latency.png',dpi=160,bbox_inches='tight');plt.close(fig)
+    workflow_drawn=workflow()
     inputs=['evidence/training/loss.csv','evidence/training/validation.csv','evidence/benchmark_samples.csv','evidence/summary.json']
     output={'status':'PLOTTED_FROM_EXISTING_ACCEPTED_RECORDS','inputs':{p:sha(ROOT/p) for p in inputs},
         'figures':{
@@ -73,6 +105,10 @@ def main():
             'assets/forward-latency.png':{'purpose':'Show existing forward-only latency distribution, not end-to-end control time.',
                'measured_samples':100,'median_ms':statistics.median(latency),'p95_ms':p95,'p95_method':'linear interpolation at (n-1)*0.95'}},
         'new_training_started':False,'new_rollouts_executed':0,'new_timing_measured':False}
+    if workflow_drawn:
+        output['figures']['assets/project-workflow.png']={'purpose':'Static overview of the accepted project pipeline; same information as the editable README Mermaid source.',
+            'source':'evidence/summary.json and README workflow, manually mapped to 9 stages',
+            'font':'Microsoft YaHei local font; optional for this schematic only','new_experiments':False}
     (ROOT/'evidence/readme-figures-provenance.json').write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'status':output['status'],'figures':list(output['figures']),'new_experiments':False}))
 if __name__=='__main__':main()
