@@ -4,6 +4,7 @@
 
 | 文件 | 看什么 |
 | --- | --- |
+| [project-workflow.png](project-workflow.png) | 静态的采集、训练、固定状态评估与交付流程，无需交互图渲染器 |
 | [demo.mp4](demo.mp4) | 105秒、1280×720、25fps、无音轨的项目演示，含字幕和模式标签 |
 | [success-rates.png](success-rates.png) | 同100状态下chunk与时间集成的成功率及95% Wilson区间 |
 | [recovered-state-rewards.png](recovered-state-rewards.png) | 原3个失败初态在两种执行方式下的阶段奖励轨迹 |
