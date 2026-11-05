@@ -11,3 +11,16 @@
 接手者先读根README与docs/PROJECT_HANDOFF.md，需要追溯教学或历史工作时再进入此目录。
 
 云端配置说明中的价格和时长估计是历史记录，不作为当前租卡报价。
+
+## 辅助内容位置
+
+| 位置 | 参考内容 |
+| --- | --- |
+| reference/123.py与reference/learning/day01* | 最初的仿真与张量教学脚本 |
+| reference/learning/day02* | 单条示范检查、动作绘图与旧云端准备 |
+| reference/learning/cloud_v100_setup/ | 历史V100环境配置与检查 |
+| reference/learning/day07* | 归档、演示制作工具 |
+| secondary_file_index.json | 精选辅助文件索引与原目录规模记录 |
+| RECORDED_COMMANDS.md | 固定历史资产的命令参考 |
+
+历史工具只供理解原流程。后续直接运行前应核对原位置与合同；它们与主目录learning的正式入口区分阅读。
