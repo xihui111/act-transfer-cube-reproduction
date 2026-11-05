@@ -21,6 +21,12 @@
       "median_ms": 20.959272,
       "p95_ms": 26.25771815,
       "p95_method": "linear interpolation at (n-1)*0.95"
+    },
+    "assets/project-workflow.png": {
+      "purpose": "Static overview of the accepted project pipeline; same information as the editable README Mermaid source.",
+      "source": "evidence/summary.json and README workflow, manually mapped to 9 stages",
+      "font": "Microsoft YaHei local font; optional for this schematic only",
+      "new_experiments": false
     }
   },
   "new_training_started": false,
