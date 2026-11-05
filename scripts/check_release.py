@@ -51,7 +51,8 @@ def check(root):
         if any(k in rel.lower() for k in ['resume','简历','jd汇编','id_rsa','credentials','.env']):raise ValueError('Private filename '+rel)
         if p.suffix=='.py':ast.parse(p.read_text(encoding='utf-8'),filename=rel);python_files+=1
     # Only authored documentation has a local-link contract; upstream references are unchanged.
-    documents=[root/'README.md',root/'THIRD_PARTY_NOTICES.md',root/'archive/README.md']+list((root/'docs').glob('*.md'))
+    documents=[root/'README.md',root/'THIRD_PARTY_NOTICES.md',root/'act/DIRECTORY_GUIDE.md']+list((root/'docs').glob('*.md'))
+    documents+= [root/name/'README.md' for name in ['learning','configs','evidence','assets','artifacts','scripts','archive']]
     links=0
     for doc in documents:
         for href in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',doc.read_text(encoding='utf-8')):
