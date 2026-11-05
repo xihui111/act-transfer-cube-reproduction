@@ -382,9 +382,14 @@
       "sha256": "9f95c3ef0ff60e92485c0cdf1b13441d120e4bf98d95a071cf1ce75fa3dc1ad0"
     },
     {
+      "path": "assets/project-workflow.png",
+      "bytes": 205697,
+      "sha256": "5a327d7ec43ab7bced0e7ed9a364c3fe1aa48ef4718d16452c207bfcc21ca601"
+    },
+    {
       "path": "assets/README.md",
-      "bytes": 1857,
-      "sha256": "1a69ea5f53e38b30817c0ad426871bb451a639b7bd0643df35a66c6391857326"
+      "bytes": 1996,
+      "sha256": "3cb5d00b4e78a971be779c86f0f608bde1c2fb1f93fee7d8e4d99ee91575edd7"
     },
     {
       "path": "assets/recovered-state-rewards.png",
@@ -533,8 +538,8 @@
     },
     {
       "path": "evidence/readme-figures-provenance.json",
-      "bytes": 1214,
-      "sha256": "7c7ad45368f992eca7e8ce6c9237755f00a775d2b5c2c66cc52f0ff857fd9b97"
+      "bytes": 1583,
+      "sha256": "2e8e7e3200bbb7337800500a7d55edffba1718e6ee7ed570ef51ece4f46de303"
     },
     {
       "path": "evidence/README.md",
@@ -658,8 +663,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12116,
-      "sha256": "80f4a4e28bea21cd51a7f9909d34e0ac0d1edc9cdea30672eec84c47c1ec768d"
+      "bytes": 12270,
+      "sha256": "e4ee6903cf329d69db5dfdfa6a5f8988af7729323d02435409988e132c44926e"
     },
     {
       "path": "requirements-act.txt",
@@ -673,8 +678,8 @@
     },
     {
       "path": "scripts/plot_readme_figures.py",
-      "bytes": 5283,
-      "sha256": "06a3851cb7bf7703b6ee3026475a5f810cf978fff2e7d93cd64a6ee886e4b90e"
+      "bytes": 8298,
+      "sha256": "052f47313867376e35a173b43c31193ec4c6d0ba22cd011921a32cca4087df06"
     },
     {
       "path": "scripts/README.md",

@@ -21,6 +21,11 @@
 
 ## 完整流程
 
+![ACT数据 训练 评估与交付的完整流程](assets/project-workflow.png)
+
+<details>
+<summary>查看可编辑流程图源码</summary>
+
 ```mermaid
 flowchart TD
     A[MuJoCo双臂场景与脚本专家] --> B[50条合格示范 每条400步]
@@ -37,6 +42,8 @@ flowchart TD
     J --> K
     K --> L[失败状态对照 推理微基准 文档视频与归档]
 ```
+
+</details>
 
 正式示范以前400次动作执行后的最高阶段奖励达到4判定合格；上游额外执行的第401次回放转换单独记录，不用于改变前400步的判定。数据按完整轨迹划分，统计仅用训练集拟合。详见[数据字典](docs/DATA.md)。
 
