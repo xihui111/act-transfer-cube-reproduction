@@ -15,4 +15,4 @@
 
 需要完整恢复时，向项目作者申请私下传输大资产，再结合完整归档的原manifest和COPY_COMPLETE记录校验、恢复；本仓库没有托管20GB下载地址。
 
-建议先读[复现路线](../docs/REPRODUCE.md)，再查本索引。私有仓库访问权限与大文件传输是两件事；获得GitHub访问或下载ZIP，并不会自动取得checkpoint、HDF5和完整评估轨迹。
+建议先读[复现路线](../docs/REPRODUCE.md)，再查本索引。代码仓库与大文件归档分离维护；克隆本仓库或下载ZIP并不会自动包含checkpoint、HDF5和完整评估轨迹。

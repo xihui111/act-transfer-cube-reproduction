@@ -4,7 +4,7 @@
 
 ## 路线一 阅读与静态检查
 
-取得作者授权后克隆私有仓库。在clone根运行唯一建议立即执行的检查：
+克隆本仓库后，可在clone根目录运行静态发布完整性检查：
 
 ```bash
 python -B scripts/check_release.py

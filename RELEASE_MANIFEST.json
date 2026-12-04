@@ -3,7 +3,7 @@
   "release": "ACT-transfer-cube-reproduction-handoff-v2",
   "created_on": "2026-11-05",
   "source_commit": "742c753c0d4a5d87076c8f69e5628c79a8cc5488",
-  "visibility": "private",
+  "visibility": "public",
   "repo_url": "https://github.com/xihui111/act-transfer-cube-reproduction",
   "large_assets_bundled": false,
   "originals_moved_or_deleted": false,
@@ -368,8 +368,8 @@
     },
     {
       "path": "artifacts/README.md",
-      "bytes": 1280,
-      "sha256": "db62d6bc0df3725d33595a751e99edc1953a02aaced035bb575d7d2e7ea6472e"
+      "bytes": 1262,
+      "sha256": "83b7176e574ff3b615c7c591757bd48cc810d899a731d17e72aa158245a84663"
     },
     {
       "path": "assets/demo.mp4",
@@ -498,18 +498,18 @@
     },
     {
       "path": "docs/PROJECT_HANDOFF.md",
-      "bytes": 22778,
-      "sha256": "46d0cf9b5839b151ce35531fcdfcab32e0b415bbbacee169fcb2dc2f30534f6b"
+      "bytes": 22680,
+      "sha256": "5552129cb9fd9951c9ee1f28e981548ce072d75da95151ae2d55010bbd59f95f"
     },
     {
       "path": "docs/README.md",
-      "bytes": 1559,
-      "sha256": "7e6a22b758812a0c9356139b281524cb96514c8d11d84eecfc72552184538e2b"
+      "bytes": 1469,
+      "sha256": "26e1a3c53c15bc79138e28d0bcb31266b0f07b35976142757a20155f71c0e72a"
     },
     {
       "path": "docs/REPRODUCE.md",
-      "bytes": 4496,
-      "sha256": "2035518b6a338811ee6d0d3589796c5f30d80cf9a092ad8d7ac64daad1d1cf76"
+      "bytes": 4478,
+      "sha256": "f3856950f264808c9640a86869d9502106c95eb7b6a4953b279eee482016ee64"
     },
     {
       "path": "docs/RESULTS.md",
@@ -518,8 +518,8 @@
     },
     {
       "path": "docs/SHARING_GUIDE.md",
-      "bytes": 11382,
-      "sha256": "96e7f46bc914866f979a06fa28e71e1314a55bc96ff26a80c55419830b162461"
+      "bytes": 1591,
+      "sha256": "8cb64369f08e9313639d82294c138a42085c38358f6f0c9cf91fd7b89bfc0ce9"
     },
     {
       "path": "evidence/benchmark_samples.csv",
@@ -663,8 +663,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12270,
-      "sha256": "e4ee6903cf329d69db5dfdfa6a5f8988af7729323d02435409988e132c44926e"
+      "bytes": 12057,
+      "sha256": "2b1c8703626cc617669495c2e61816effefdb7de1f97c0d5fa52058170acdc71"
     },
     {
       "path": "requirements-act.txt",
@@ -688,11 +688,11 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 1098,
-      "sha256": "a19480990b143139165b155fa5b3f98bbd3a07d80680240fc0b9342e6e57824a"
+      "bytes": 1047,
+      "sha256": "e83fa1326dfaf9b8aac83675ea337e24d77cdf8fd0f21d25868b072a0fc0514d"
     }
   ],
-  "updated_on": "2026-11-05",
-  "documentation_revision": 2,
-  "change_scope": "Directory guides, specific per-directory commit messages, expanded README, existing-data plots and manual sharing tutorial"
+  "updated_on": "2026-12-04",
+  "documentation_revision": 3,
+  "change_scope": "Public repository documentation cleanup and clone guide update"
 }

@@ -2,11 +2,11 @@
 
 在MuJoCo双臂操作场景中，使用ACT从脚本专家示范学习方块抓取与交接，完成**数据采集 → 云端训练 → 本地闭环评估 → 失败分析 → 推理开销测试 → 项目交付**。
 
-作者：陈纪坤。任务：`sim_transfer_cube_scripted`。本仓库为私有的项目交接与代码审阅版本，更新于2026年11月5日。
+作者：陈纪坤。任务：`sim_transfer_cube_scripted`。本仓库收录仿真复现代码、评估协议、配对实验记录与完整项目文档。
 
 **本批结果**：50条正式示范，40/10整轨迹划分；V100上完成10000次参数更新；同100固定初态下，重建未训练对照 **0/100**、训练后chunk **97/100**、每步重预测加时间集成 **100/100**。本次文档与图表更新没有新增训练、回合或计时。
 
-[完整交接说明](docs/PROJECT_HANDOFF.md) · [可编辑Word](docs/ACT项目完整交接说明.docx) · [PDF阅读版](docs/ACT-project-handoff.pdf) · [105秒演示](assets/demo.mp4) · [私有分享与下载教程](docs/SHARING_GUIDE.md)
+[完整技术报告](docs/PROJECT_HANDOFF.md) · [可编辑Word](docs/ACT项目完整交接说明.docx) · [PDF阅读版](docs/ACT-project-handoff.pdf) · [105秒演示](assets/demo.mp4) · [下载与克隆说明](docs/SHARING_GUIDE.md)
 
 ## 项目做什么
 
@@ -132,22 +132,20 @@ chunk中失败的021、040、061在新执行方式下均达到奖励4，首次�
 | [configs](configs/README.md) | 模型、原训练配置、划分、归一化和100初态 | `model.json`、`data/`、`evaluation/` |
 | [evidence](evidence/README.md) | 指标汇总、训练日志、逐状态配对和计时样本 | `summary.json`、`paired_episodes.csv` |
 | [assets](assets/README.md) | 演示、成功率、失败轨迹、训练曲线和推理延迟图 | `demo.mp4`与本页图表 |
-| [docs](docs/README.md) | 完整交接、参数、数据、结果、复现与私有分享教程 | `PROJECT_HANDOFF.md` |
+| [docs](docs/README.md) | 完整说明、参数、数据、结果、复现与克隆下载指南 | `PROJECT_HANDOFF.md` |
 | [artifacts](artifacts/README.md) | 仓库外数据、权重、缓存和轨迹的恢复索引 | `EXTERNAL_ASSETS.json` |
 | [scripts](scripts/README.md) | 发布完整性检查与已有CSV图表重绘 | `check_release.py` |
 | [archive](archive/README.md) | 教学、云端配置、归档工具等辅助参考副本 | 先读说明，历史脚本不作主入口 |
 
 原实验目录和完整归档保留原位；仓库采用精选复制。次要材料集中在archive，没有移动或删除原件。
 
-## 接手与下载
+## 阅读与克隆
 
-**只了解成果**：本页 → 演示 → [完整交接](docs/PROJECT_HANDOFF.md)。
+**只了解成果**：本页 → 演示 → [完整技术报告](docs/PROJECT_HANDOFF.md)。
 
 **需要理解代码**：[文件指南](docs/FILE_GUIDE.md) → 数据与参数 → 训练入口 → 评估适配器 → 配对分析。
 
-**需要下载或分享**：先看[私有分享与接收教程](docs/SHARING_GUIDE.md)。对方接受邀请并登录后，可以浏览、`Code → Download ZIP`，或完成命令行认证后克隆。当前个人账号私有仓库协作者拥有读写权限，不能单独设为只读。
-
-已授权接收者完成Git认证后，在新的独立目录克隆：
+**获取本地副本**：可直接点击页面右上角 `Code → Download ZIP` 下载压缩包，或使用 Git 克隆至本地独立目录（详见[下载与克隆说明](docs/SHARING_GUIDE.md)）：
 
 ```bash
 git clone --branch main https://github.com/xihui111/act-transfer-cube-reproduction.git act-transfer-cube-review
@@ -169,4 +167,4 @@ python -B scripts/check_release.py
 - 可追溯策略评估共303回合，即300正式＋3调试。旧403为历史文档同步误写，当前口径已纠正，封存快照保留。
 - 单任务与单训练seed的结果，不外推跨任务或六自由度泛化；未验证精确断点续训与新机器完整运行恢复。
 
-上游许可证见[第三方来源](THIRD_PARTY_NOTICES.md)，新增工程代码的对外授权联系作者。仓库保持private，本轮没有添加协作者、联系第三方或启动新实验。
+上游许可证见[第三方来源](THIRD_PARTY_NOTICES.md)，新增工程代码的进一步使用或再分发请联系作者确认。
