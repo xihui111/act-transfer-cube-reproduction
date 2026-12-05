@@ -268,8 +268,8 @@
     },
     {
       "path": "archive/README.md",
-      "bytes": 1858,
-      "sha256": "4a7bc023a3d03a9e4102a18a1806105c475e2378d3d6fe87a7f989f76a84b3e5"
+      "bytes": 1849,
+      "sha256": "10eeb7b13e23ce1554c59041c7cfbf263965be7f313d5cee31bc9618f6174711"
     },
     {
       "path": "archive/RECORDED_COMMANDS.md",
@@ -368,8 +368,8 @@
     },
     {
       "path": "artifacts/README.md",
-      "bytes": 1262,
-      "sha256": "83b7176e574ff3b615c7c591757bd48cc810d899a731d17e72aa158245a84663"
+      "bytes": 1204,
+      "sha256": "cb56ded825d7c9fcc3908c64365d6f6d3102259f7585c3ef7f53238ea52760d2"
     },
     {
       "path": "assets/demo.mp4",
@@ -483,8 +483,8 @@
     },
     {
       "path": "docs/FILE_GUIDE.md",
-      "bytes": 4133,
-      "sha256": "ae81d664c3bb9fbf0a27a4cb53605e32720936d4206ae762695c2fa5c54cc973"
+      "bytes": 4108,
+      "sha256": "298ce47ae0efbb3770c4f6e2ab7aba4a57bc3957571a3d2b648779d5e96b3dc3"
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
@@ -498,8 +498,8 @@
     },
     {
       "path": "docs/PROJECT_HANDOFF.md",
-      "bytes": 22680,
-      "sha256": "5552129cb9fd9951c9ee1f28e981548ce072d75da95151ae2d55010bbd59f95f"
+      "bytes": 22621,
+      "sha256": "69dd8819e1be1eddb3451a5262ff34bba4f6aaf6a2dd8cc0bec58e2b79950ab8"
     },
     {
       "path": "docs/README.md",
@@ -508,8 +508,8 @@
     },
     {
       "path": "docs/REPRODUCE.md",
-      "bytes": 4478,
-      "sha256": "f3856950f264808c9640a86869d9502106c95eb7b6a4953b279eee482016ee64"
+      "bytes": 4436,
+      "sha256": "9a49851ac54bc9e3e6c5c33331472e680a5d650fd87aacdd6f33f5077c57c731"
     },
     {
       "path": "docs/RESULTS.md",
@@ -663,8 +663,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12057,
-      "sha256": "2b1c8703626cc617669495c2e61816effefdb7de1f97c0d5fa52058170acdc71"
+      "bytes": 12019,
+      "sha256": "a5daab39225b3125dcc137d26c585409045888cb8b1c930a93ff90ace14b378b"
     },
     {
       "path": "requirements-act.txt",
@@ -692,7 +692,7 @@
       "sha256": "e83fa1326dfaf9b8aac83675ea337e24d77cdf8fd0f21d25868b072a0fc0514d"
     }
   ],
-  "updated_on": "2026-12-04",
-  "documentation_revision": 3,
-  "change_scope": "Public repository documentation cleanup and clone guide update"
+  "updated_on": "2026-12-05",
+  "documentation_revision": 4,
+  "change_scope": "Remove local archive/workspace paths and private wording from documentation"
 }

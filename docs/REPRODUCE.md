@@ -16,7 +16,7 @@ python -B scripts/check_release.py
 
 ## 路线二 恢复已封存资产
 
-完整归档原位置为`D:/ACT-archives/ACT-transfer-cube-full-v1`，含2401个payload文件、20,969,257,951字节。复制和目标全量回读已通过，原件未删移。仓库未包含该20GB归档，也未提供虚构下载地址；需要重放时向作者申请单独传输。
+完整外部归档共含2401个payload文件、20,969,257,951字节。复制和目标全量回读已通过，原件未删移。仓库未包含该20GB归档，也未提供虚构下载地址；需要重放时可联系作者单独获取。
 
 按[EXTERNAL_ASSETS.json](../artifacts/EXTERNAL_ASSETS.json)及归档原清单恢复workspace/cache映射，先核大小和SHA，再检查：
 
@@ -30,7 +30,7 @@ python -B scripts/check_release.py
 
 ## 路线三 历史运行环境与合同
 
-历史根为`/home/xihui/ACT-2`，conda环境act，Python3.10.22。依赖记录见[requirements-act.txt](../requirements-act.txt)与[参数页](PARAMETERS.md)：torch2.2.2+cu121、torchvision0.17.2+cu121，MuJoCo2.3.7，dm_control1.0.14，NumPy1.26.4，h5py3.10.0。torch/torchvision需匹配cu121发行源，不能只看不含CUDA后缀的版本号。历史本地渲染为OSMesa，云端训练为V100-SXM2-32GB。
+历史运行使用独立Linux工作区与conda环境act，Python3.10.22。依赖记录见[requirements-act.txt](../requirements-act.txt)与[参数页](PARAMETERS.md)：torch2.2.2+cu121、torchvision0.17.2+cu121，MuJoCo2.3.7，dm_control1.0.14，NumPy1.26.4，h5py3.10.0。torch/torchvision需匹配cu121发行源，不能只看不含CUDA后缀的版本号。历史本地渲染为OSMesa，云端训练为V100-SXM2-32GB。
 
 训练入口会定位root/act及root/act/detr；历史环境也保留DETR editable安装。`learning/week1_accelerated/source-contract.json`与入口同目录，缺失会破坏来源核验。旧`.git`不是运行必要条件，48个源文件和资源的正确字节才是合同的一部分。
 

@@ -230,7 +230,7 @@ Day6的100条轨迹均已保存后，冻结执行器在收尾读取审计文件�
 
 ## 10 原始工作区目录与重要性
 
-原项目根为/home/xihui/ACT-2。Windows可通过\\wsl.localhost\Ubuntu-22.04\home\xihui\ACT-2访问。原路径保留，避免破坏冻结合同。
+原始实验在独立WSL2工作区目录中完成，历史协议保留当时的路径引用以避免破坏冻结合同。
 
 | 原位置 | 保存内容 | 重要性与处理 |
 | --- | --- | --- |
@@ -250,7 +250,7 @@ Day6的100条轨迹均已保存后，冻结执行器在收尾读取审计文件�
 
 ## 11 整理后的仓库目录
 
-新目录位于Windows工作区projects/act-transfer-cube-reproduction，原实验工作区不改。仓库按“入口文档、核心代码、参数、证据、媒体、外部资产、辅助历史”分组。
+发布仓库与原实验工作区分离整理，原实验产物保持不变。仓库按“入口文档、核心代码、参数、证据、媒体、外部资产、辅助历史”分组。
 
 ```text
 act-transfer-cube-reproduction/
@@ -264,7 +264,7 @@ act-transfer-cube-reproduction/
   artifacts/EXTERNAL_ASSETS.json 仓库外大文件的大小/SHA/恢复路径
   scripts/check_release.py      纯静态发布包检查
   archive/                      教学辅助副本与历史索引
-  .gitignore                    排除数据、权重、环境与私人材料
+  .gitignore                    排除数据、权重、本地环境与临时材料
   .gitattributes                保持冻结源码字节与行尾
   RELEASE_MANIFEST.json          整理后文件清单与SHA
 ```
@@ -300,7 +300,7 @@ python -B scripts/check_release.py
 
 ### 12.3 恢复历史结果
 
-完整大资产由作者私下提供。已接受归档为D:/ACT-archives/ACT-transfer-cube-full-v1，2401payload、20,969,257,951字节，含50主HDF5、3份权重和1份优化器状态；复制及目标全量回读已通过，原件未删移。
+完整大资产归档与代码仓库分离保存（共2401个payload文件、20,969,257,951字节，含50条主HDF5、3份权重和1份优化器状态，复制及全量回读已通过），如有重放需要可联系作者获取。
 
 恢复时按artifacts/EXTERNAL_ASSETS.json和原归档workspace/cache映射放回原根目录及缓存位置。既有正式协议含绝对路径、文件SHA、环境、基线审计引用；换project-root不会自动迁移协议。原97/100与100/100重放应恢复完整原资产和固定路径，或者另建迁移合同。新clone只承诺代码阅读和静态检查；干净机器完整环境/模型重放尚未验证。
 

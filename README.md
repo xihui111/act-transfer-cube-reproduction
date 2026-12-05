@@ -157,7 +157,7 @@ python -B scripts/check_release.py
 
 ## 大文件与完整复现范围
 
-仓库不包含HDF5、checkpoint、优化器状态、完整轨迹和全部录像。完整归档为 **2401个payload文件、20,969,257,951字节**，原位置 `D:/ACT-archives/ACT-transfer-cube-full-v1`，包含50条主HDF5、3份权重和1份优化器状态，复制及全量回读已通过。需要时由作者单独私下提供，没有另设公开下载地址。
+仓库不包含HDF5、checkpoint、优化器状态、完整轨迹和全部录像。完整外部归档共 **2401个payload文件、20,969,257,951字节**，包含50条主HDF5、3份权重和1份优化器状态，复制及全量回读已通过；大体积归档未托管在Git仓库中，如有复现需要可联系作者获取。
 
 恢复入口：[外部资产清单](artifacts/EXTERNAL_ASSETS.json)与[复现说明](docs/REPRODUCE.md)。历史正式协议包含原始绝对路径、代码SHA、环境与基线审计引用；只更换project-root不能自动迁移。新clone可以阅读、审阅和静态检查，干净机器一键重现原成功率尚未验证。
 
